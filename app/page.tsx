@@ -16,7 +16,7 @@ import {
 import { PromptCard } from '@/components/prompt-card';
 import { AvailabilityPill, ButtonLink, Container, Eyebrow, SectionHeading } from '@/components/ui';
 import { HERO_PROMPT } from '@/content/sample-prompts';
-import { CATEGORIES, PRO_COLLECTIONS, TOTALS } from '@/content/site-facts';
+import { CATEGORIES, TOTALS } from '@/content/site-facts';
 import { pageMetadata } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 
@@ -30,19 +30,19 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  { icon: IconSearch, title: 'Find a prompt', body: 'Browse 12 categories, search by title, tag or use case, and filter by Free, Pro or level.' },
+  { icon: IconSearch, title: 'Find a prompt', body: `Browse ${TOTALS.categories} categories, search by title, tag or use case, and filter by Free, Pro or level.` },
   { icon: IconEdit, title: 'Fill in the blanks', body: 'Many prompts mark the parts you change in [BRACKETS]. Fill them in inside the app, or after you paste.' },
-  { icon: IconCopy, title: 'Copy into your AI tool', body: 'Copy or share the prompt and paste it into the chatbot, image editor or coding assistant you already use.' },
+  { icon: IconCopy, title: 'Copy into your AI tool', body: 'Copy or share the prompt and paste it into the chatbot or image editor you already use.' },
 ];
 
 const HIGHLIGHTS = [
   { icon: IconLayers, title: `${TOTALS.prompts} curated prompts`, body: 'Written for real tasks, with tags, use cases and a difficulty level on every prompt.' },
   { icon: IconEdit, title: 'Customisable placeholders', body: 'Swap [TOPIC], [AUDIENCE] or [OUTFIT] for your own details before copying.' },
   { icon: IconHeart, title: 'Favourites and collections', body: 'Save prompts you like and group them into your own collections.' },
-  { icon: IconOffline, title: 'Works offline', body: 'The whole library ships inside the app, so browsing and copying need no connection.' },
+  { icon: IconOffline, title: 'Works offline', body: 'The app keeps a copy of the library on your phone, so browsing and copying work without a connection. New prompts download when you’re online.' },
 ];
 
-const groups = ['Photo & visuals', 'Creators', 'Code & web', 'Work & writing'] as const;
+const groups = ['Photo & visuals', 'Creators', 'Work & writing'] as const;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -54,6 +54,7 @@ const jsonLd = {
       operatingSystem: 'Android',
       applicationCategory: 'ProductivityApplication',
       url: SITE.url,
+      installUrl: SITE.playStoreUrl,
       author: { '@type': 'Organization', name: SITE.developer },
     },
     {
@@ -197,13 +198,13 @@ export default function HomePage() {
               id="cats"
               eyebrow="Explore"
               title={`${TOTALS.categories} categories, ${TOTALS.prompts} prompts.`}
-              intro="From photo editing and portraits to Reels scripts, code reviews and polished emails."
+              intro="From photo editing, portraits and festival looks to Reels scripts and polished emails."
             />
             <ButtonLink href="/categories/" variant="secondary">
               All categories
             </ButtonLink>
           </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {groups.map((group) => (
               <div key={group} className="glass rounded-2xl p-6" data-reveal>
                 <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">{group}</h3>
@@ -249,7 +250,7 @@ export default function HomePage() {
       {/* Free vs Pro */}
       <section aria-labelledby="plans" className="pb-20 sm:pb-28">
         <Container>
-          <SectionHeading id="plans" eyebrow="Free and Pro" title="Most of the library is free." intro="Pro is planned, but it isn’t available to buy yet." />
+          <SectionHeading id="plans" eyebrow="Free and Pro" title="Most of the library is free." intro="Pro is an optional upgrade, sold through Google Play as a monthly subscription or a one-time lifetime purchase." />
           <div className="mt-12 grid gap-5 lg:grid-cols-2">
             <div className="glass rounded-3xl p-7" data-reveal>
               <div className="flex items-center justify-between">
@@ -276,13 +277,13 @@ export default function HomePage() {
                 <h3 className="flex items-center gap-2 font-display text-2xl font-semibold text-ink">
                   <IconDiamond width={22} height={22} className="text-[#c4bbff]" /> Pro
                 </h3>
-                <span className="rounded-full border border-line bg-bg/60 px-3 py-1 text-sm font-semibold text-muted">Not available yet</span>
+                <span className="rounded-full border border-violet/40 bg-violet/10 px-3 py-1 text-sm font-semibold text-[#c4bbff]">Monthly or lifetime</span>
               </div>
               <ul className="mt-6 grid gap-3 text-muted">
                 {[
-                  `${TOTALS.pro} more prompts in ${PRO_COLLECTIONS.length} curated collections`,
-                  'Advanced customisation (tone, format, length and more)',
-                  'No ads',
+                  'Every prompt in the Pro collections, including new packs added while Pro is active',
+                  'Advanced customisation (aspect ratio, detail level, tone, length and output format)',
+                  'No ads anywhere in the app',
                 ].map((t) => (
                   <li key={t} className="flex gap-2.5">
                     <IconFolder width={18} height={18} className="mt-1 shrink-0 text-[#c4bbff]" />
@@ -291,8 +292,8 @@ export default function HomePage() {
                 ))}
               </ul>
               <p className="mt-6 text-sm text-subtle">
-                Pro can’t be purchased right now. If and when it launches, it will be sold through Google Play, and this page
-                will be updated first.
+                Prices are shown in the app before you buy. Subscriptions renew automatically until you cancel in Google Play ›
+                Payments &amp; subscriptions. You can restore a purchase from the app’s Pro screen.
               </p>
             </div>
           </div>
@@ -308,11 +309,19 @@ export default function HomePage() {
               {SITE.tagline}
             </h2>
             <p className="relative mx-auto mt-4 max-w-xl text-muted">
-              PromptSpark is coming to Google Play for Android. Until then, explore the categories and try a few free prompts
-              right here.
+              PromptSpark is available on Google Play for Android. Explore the categories and try a few free prompts right
+              here, then get the app.
             </p>
             <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-              <ButtonLink href="/categories/">Try free prompts</ButtonLink>
+              <a
+                href={SITE.playStoreUrl}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-strong to-[#4f8ff0] px-5 text-[0.95rem] font-semibold text-white hover:brightness-110"
+              >
+                Get it on Google Play
+              </a>
+              <ButtonLink href="/categories/" variant="secondary">
+                Try free prompts
+              </ButtonLink>
               <ButtonLink href="/support/" variant="secondary">
                 Questions? Get support
               </ButtonLink>

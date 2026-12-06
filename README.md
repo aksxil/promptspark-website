@@ -2,7 +2,7 @@
 
 Official website for **PromptSpark**, the Android AI prompt library app (`in.aksxil.promptspark`), developed by
 Aksxil Studios. It's a fully static Next.js site (no server, no database, no secrets) intended for
-`https://promptspark.pages.dev` on Cloudflare Pages.
+`https://promptspark-website.pages.dev` on Cloudflare Pages.
 
 Pages: Home, Features, Categories, About, Support (FAQ + contact), Privacy Policy, Terms and Conditions, Data
 deletion, plus `sitemap.xml`, `robots.txt`, a web manifest, share images and (optionally) `app-ads.txt`.
@@ -35,11 +35,13 @@ one `<h1>` per page, and unique ids.
 
 ## Keeping content accurate
 
-- App facts (categories, counts, Pro collections) live in `content/site-facts.ts`; Free sample prompts in
-  `content/sample-prompts.ts`. They're copied from the app's library. Run `npm run check:facts` after the app's library
-  changes; it also fails if a sample is a Pro prompt.
+- App facts (categories and counts) live in `content/site-facts.ts`; Free sample prompts in
+  `content/sample-prompts.ts`. They match the app's **live online library** (Supabase `published_prompts`). Run
+  `npm run check:facts` after publishing content in the CMS; it reads the live library (read-only, using the app's
+  public publishable key from `../AiPhoto/.env.local`) and fails if counts differ or a sample is a Pro prompt.
 - Never publish Pro prompt text, ratings, reviews or download numbers.
-- Pro is **not available to buy**. Update Home, Features, Support, Terms, Privacy and Data deletion before that changes.
+- Pro is **on sale** through Google Play (monthly subscription and lifetime, managed by RevenueCat). If plans, benefits
+  or the billing provider change, update Home, Features, Support, Terms, Privacy and Data deletion together.
 - Legal pages show `SITE.legalUpdated` (`lib/site.ts`). Change it whenever a legal page changes. Have the Terms
   reviewed by a qualified person before relying on them.
 - Real app screenshots can be added later (e.g. in `public/screenshots/`) and shown on Home and Features.
@@ -60,7 +62,7 @@ Cloudflare dashboard › Workers & Pages › Create › Pages › Connect to Git
 
 | Setting | Value |
 | --- | --- |
-| Project name | `promptspark` (gives `promptspark.pages.dev` if the name is free) |
+| Project name | `promptspark-website` (gives `promptspark-website.pages.dev`; `promptspark.pages.dev` is an unrelated site) |
 | Production branch | `main` |
 | Framework preset | None (or "Next.js (Static HTML Export)") |
 | Build command | `npm run build` |
@@ -77,7 +79,7 @@ repository" flow runs `npx wrangler deploy`, which detects Next.js, tries to set
 ```bash
 npm run build
 npx wrangler@3 login
-npx wrangler@3 pages deploy out --project-name promptspark
+npx wrangler@3 pages deploy out --project-name promptspark-website
 ```
 
 Security and cache headers come from `public/_headers` (CSP, HSTS, no framing, PNG type for share images, long
@@ -85,12 +87,12 @@ caching for hashed assets).
 
 ## After the first deployment
 
-1. Open `https://promptspark.pages.dev/` and every page; check `/sitemap.xml`, `/robots.txt` and, if configured,
+1. Open `https://promptspark-website.pages.dev/` and every page; check `/sitemap.xml`, `/robots.txt` and, if configured,
    `/app-ads.txt`.
-2. Google Play Console › App content › **Privacy policy**: `https://promptspark.pages.dev/privacy/`.
-3. Play Console › Store settings › **Website**: `https://promptspark.pages.dev/`, **Email**: `aksx3u@gmail.com`.
-4. AdMob: once the app is published and linked, AdMob verifies `https://promptspark.pages.dev/app-ads.txt`
+2. Google Play Console › App content › **Privacy policy**: `https://promptspark-website.pages.dev/privacy/`.
+3. Play Console › Store settings › **Website**: `https://promptspark-website.pages.dev/`, **Email**: `aksx3u@gmail.com`.
+4. AdMob: once the app is published and linked, AdMob verifies `https://promptspark-website.pages.dev/app-ads.txt`
    (it must be on the developer website listed in Play Console).
 5. Optional: add the site to Google Search Console and submit the sitemap.
-6. When the app is live on Google Play, replace "Coming soon to Google Play" with the real store link and Google
-   Play badge (follow Google's badge guidelines).
+6. Done: the site links to the live Google Play listing (`SITE.playStoreUrl`) with plain text links. To use Google's
+   official badge instead, follow Google's badge guidelines.

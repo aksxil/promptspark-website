@@ -14,19 +14,19 @@ export const metadata: Metadata = pageMetadata({
 const PRINCIPLES = [
   {
     title: 'Specific beats clever',
-    body: 'Each prompt spells out the details AI tools need to do a good job: lighting and lens for photos, structure and audience for writing, scope and checks for code.',
+    body: 'Each prompt spells out the details AI tools need to do a good job: lighting and lens for photos, structure and audience for writing, hooks and formats for creators.',
   },
   {
     title: 'You stay in control',
-    body: 'Prompts mark what to change in [BRACKETS], and many tell the AI what not to do, like keeping a face unchanged or not editing files yet.',
+    body: 'Prompts mark what to change in [BRACKETS], and many tell the AI what not to do, like keeping a face unchanged or not changing the background.',
   },
   {
     title: 'Works with the tools you choose',
-    body: 'PromptSpark isn’t tied to one AI provider. Use the prompts with any chatbot, image editor or coding assistant that fits the task.',
+    body: 'PromptSpark isn’t tied to one AI provider. Use the prompts with any chatbot or image editor that fits the task.',
   },
   {
     title: 'Private by design',
-    body: 'No accounts and no analytics SDK. Your favourites and collections stay on your phone.',
+    body: 'No accounts, and the current app sends no usage analytics. Your favourites and collections stay on your phone.',
   },
 ];
 
@@ -49,7 +49,7 @@ export default function AboutPage() {
           <h2 className="!mt-0">What PromptSpark is</h2>
           <p>
             PromptSpark is an Android app with a curated library of {TOTALS.prompts} AI prompts in {TOTALS.categories}{' '}
-            categories, from photo editing and portraits to social media, coding and professional writing. {TOTALS.free} of
+            categories, from photo editing and portraits to social media, business and professional writing. {TOTALS.free} of
             them are free.
           </p>
           <p>

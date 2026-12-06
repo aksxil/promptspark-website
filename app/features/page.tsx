@@ -16,7 +16,7 @@ import {
   IconSliders,
 } from '@/components/icons';
 import { ButtonLink, Callout, Container, PageHero, SectionHeading } from '@/components/ui';
-import { ADVANCED_OPTIONS, PRO_COLLECTIONS, TOTALS } from '@/content/site-facts';
+import { ADVANCED_OPTIONS, TOTALS } from '@/content/site-facts';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -34,7 +34,7 @@ const FREE_FEATURES = [
   {
     icon: IconCalendar,
     title: 'Home that changes with you',
-    body: 'A prompt of the day, a featured prompt, Editor’s Picks, Recently Added, and Essentials: a beginner-friendly starter prompt for every category.',
+    body: 'A prompt of the day, featured prompts, the newest additions and the Pro collections, all from the up-to-date library.',
   },
   {
     icon: IconSearch,
@@ -69,7 +69,7 @@ const FREE_FEATURES = [
   {
     icon: IconOffline,
     title: 'Works offline',
-    body: 'The library is built into the app, so you can browse, customise and copy prompts without a connection.',
+    body: 'The app keeps a copy of the library on your phone, so you can browse, customise and copy prompts without a connection. New prompts download when you’re online.',
   },
   {
     icon: IconMoon,
@@ -123,26 +123,21 @@ export default function FeaturesPage() {
         <Container>
           <SectionHeading
             id="pro-features"
-            eyebrow="Planned"
+            eyebrow="Optional upgrade"
             title={
               <span className="inline-flex items-center gap-3">
                 <IconDiamond width={30} height={30} className="text-[#c4bbff]" /> PromptSpark Pro
               </span>
             }
-            intro="These features exist in the app but are locked, because Pro can’t be purchased yet."
+            intro="Pro is sold through Google Play as a monthly subscription or a one-time lifetime purchase."
           />
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             <div className="glass rounded-2xl p-6" data-reveal>
-              <h3 className="font-display text-lg font-semibold text-ink">{TOTALS.pro} Pro prompts</h3>
-              <p className="mt-2 text-[0.95rem] text-muted">In {PRO_COLLECTIONS.length} curated collections:</p>
-              <ul className="mt-3 grid gap-2 text-[0.95rem]">
-                {PRO_COLLECTIONS.map((c) => (
-                  <li key={c.title}>
-                    <span className="font-medium text-ink">{c.title}</span>
-                    <span className="block text-sm text-subtle">{c.subtitle}</span>
-                  </li>
-                ))}
-              </ul>
+              <h3 className="font-display text-lg font-semibold text-ink">Pro collections</h3>
+              <p className="mt-2 text-[0.95rem] text-muted">
+                Every prompt in the curated Pro collections, including new packs added while your Pro access is active. Free
+                users see Pro prompts as short previews.
+              </p>
             </div>
             <div className="glass rounded-2xl p-6" data-reveal>
               <h3 className="font-display text-lg font-semibold text-ink">Advanced customisation</h3>
@@ -162,9 +157,11 @@ export default function FeaturesPage() {
           </div>
           <div className="mt-8" data-reveal>
             <Callout>
-              <strong className="text-ink">Pro isn’t available to buy yet.</strong> The app shows Pro prompts as short previews,
-              and its Buy button is switched off, so nobody can be charged. If Pro launches, it will be sold through
-              Google Play, and we’ll update this page and the Terms first.
+              <strong className="text-ink">How buying Pro works.</strong> Prices are shown in the app before you buy and are
+              charged to your Google Play account. The monthly subscription renews automatically unless you cancel at least 24
+              hours before the end of the current period, in Google Play › Payments &amp; subscriptions; Pro stays active until
+              the end of the period you paid for. Lifetime is a one-time purchase. Use Restore purchases on the app’s Pro
+              screen after reinstalling or on a new phone signed in to the same Google account.
             </Callout>
           </div>
         </Container>

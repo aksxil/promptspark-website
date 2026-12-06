@@ -42,7 +42,7 @@ export default function DataDeletionPage() {
       <ul>
         <li>Open PromptSpark and go to <strong>Settings</strong>.</li>
         <li>Tap <strong>Clear local data</strong> and confirm.</li>
-        <li>This removes your favourites, collections, settings and cached purchase-check results.</li>
+        <li>This removes your favourites, collections, settings and cached Pro status.</li>
         <li>
           The app’s random install identifier is kept, because it isn’t linked to you and would be needed to restore future
           purchases. Uninstalling removes it.
@@ -85,13 +85,15 @@ export default function DataDeletionPage() {
 
       <h2 id="server">Data held by us</h2>
       <p>
-        Pro purchases aren’t available, so we hold <strong>no purchase records</strong> for the current app, and the current
-        app doesn’t send us any personal data. If you’ve emailed us, we hold your email address and messages, and we’ll
-        delete them on request.
+        RevenueCat, the service provider that manages purchases for us, holds the app’s random install identifier for every
+        install (the app checks for Pro when it starts) and, if you bought PromptSpark Pro, your purchase history (products,
+        purchase and renewal dates, purchase tokens). They are
+        not linked to your name or email address. You can email us to ask about deleting them; if you bought Pro, include your Google
+        Play order number so we can find them. We’ll check what can be removed and reply. Deleting purchase records may stop a purchase
+        from being restored on a new device, and Google Play keeps its own order records under Google’s policies.
       </p>
       <p>
-        If purchases are introduced in future, this page will explain which purchase records we keep, for how long, and how
-        to delete them.
+        If you’ve emailed us, we hold your email address and messages, and we’ll delete them on request.
       </p>
 
       <h2 id="request">Send a deletion request</h2>
@@ -99,7 +101,7 @@ export default function DataDeletionPage() {
         To ask us to delete any data we hold about you, or if you have questions about this page, email{' '}
         <a href={deletionMail}>{SITE.supportEmail}</a> with the subject “PromptSpark data deletion request”. Tell us what you’d
         like deleted and, if it’s about an email conversation, the email address you used. We’ll never ask for your password.
-        We aim to respond within 30 days and will confirm when deletion is complete.
+        We’ll reply by email to let you know what we were able to do.
       </p>
       <p>
         More detail is in our <Link href="/privacy/">Privacy Policy</Link>.

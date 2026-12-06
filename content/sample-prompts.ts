@@ -1,5 +1,5 @@
 /**
- * A few Free prompts from the app's library, shown word-for-word. [UPPER CASE] tokens are the
+ * A few Free prompts from the app's live library, shown word-for-word. [UPPER CASE] tokens are the
  * placeholders the app lets you fill in. Never add Pro prompt text here.
  */
 export interface SamplePrompt {
@@ -37,12 +37,12 @@ export const SAMPLE_PROMPTS: readonly SamplePrompt[] = [
     text: 'Act as a social media strategist. Create a 30-day content calendar for a [NICHE] account on [PLATFORM]. My audience is [AUDIENCE]. Mix formats (carousel, Reel or short video, single image, story, text post) and goals (educate, entertain, build trust, sell). Present it as a table with columns: day, format, topic, hook line, and call to action. Avoid repeating the same angle twice in a week.',
   },
   {
-    id: 'cod-01',
-    categoryId: 'coding-claude-code',
-    category: 'Coding & Claude Code',
-    title: 'Explore the Codebase Before Changing It',
-    description: 'Have your coding assistant map the relevant code before it writes anything.',
-    text: 'Before making any changes, explore this repository to understand how [FEATURE AREA] works. Read the relevant files, trace the data flow from entry point to storage, and identify the main modules, their responsibilities, and any tests that cover this area. Then give me a short summary with file paths, the key functions involved, and any risks or unclear parts. Do not edit any files yet.',
+    id: 'por-01',
+    categoryId: 'portrait-photography',
+    category: 'Portrait Photography',
+    title: 'Rembrandt Lighting Portrait',
+    description: 'Classic triangle-of-light portrait with rich, painterly shadows.',
+    text: 'A portrait photograph of [SUBJECT] lit with classic Rembrandt lighting: one soft key light at 45 degrees above and to the side, creating a small triangle of light on the shadow-side cheek. Dark, warm-toned background, no fill light, deep but detailed shadows. 85mm lens at f/2, head-and-shoulders framing, calm expression looking slightly off camera. Rich, painterly tones and fine skin texture.',
   },
   {
     id: 'ree-01',

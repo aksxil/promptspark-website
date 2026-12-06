@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { IconArrowRight } from '@/components/icons';
+import { SITE } from '@/lib/site';
 
 export function Container({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-6xl px-4 sm:px-6 ${className}`}>{children}</div>;
@@ -52,16 +53,19 @@ export function ButtonLink({
   );
 }
 
-/** Honest availability label: the app is not on Google Play yet, so no store badge or link. */
+/** Availability label linking to the live Google Play listing (a plain text link, not Google's badge). */
 export function AvailabilityPill() {
   return (
-    <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-sm text-muted">
+    <a
+      href={SITE.playStoreUrl}
+      className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-sm text-muted hover:border-violet/60 hover:text-ink"
+    >
       <span className="relative flex size-2">
         <span className="absolute inline-flex size-full animate-pulse-soft rounded-full bg-blue" />
         <span className="relative inline-flex size-2 rounded-full bg-blue" />
       </span>
-      Coming soon to Google Play · Android
-    </p>
+      Available on Google Play · Android
+    </a>
   );
 }
 

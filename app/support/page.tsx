@@ -27,11 +27,11 @@ const FAQ: { q: string; a: ReactNode; text: string }[] = [
   },
   {
     q: 'Which AI tools can I use the prompts with?',
-    text: 'Any tool that fits the task: chatbots for writing and planning, image-capable AI tools for photo prompts, and coding assistants for the coding prompts. PromptSpark is not affiliated with any AI provider.',
+    text: 'Any tool that fits the task: chatbots for writing and planning, and image-capable AI tools for photo prompts. PromptSpark is not affiliated with any AI provider.',
     a: (
       <p>
-        Any tool that fits the task: chatbots for writing and planning, image-capable AI tools for the photo prompts, and
-        coding assistants for the coding prompts. PromptSpark isn’t affiliated with any AI provider, and results depend on
+        Any tool that fits the task: chatbots for writing and planning, and image-capable AI tools for the photo
+        prompts. PromptSpark isn’t affiliated with any AI provider, and results depend on
         the tool you use.
       </p>
     ),
@@ -53,26 +53,39 @@ const FAQ: { q: string; a: ReactNode; text: string }[] = [
   },
   {
     q: 'Can I buy PromptSpark Pro?',
-    text: 'Not yet. Pro purchases are not available, and the app will not charge you. If Pro launches, it will be sold through Google Play.',
+    text: 'Yes. Pro is sold through Google Play as a monthly subscription or a one-time lifetime purchase. It unlocks the Pro collections and advanced customisation and removes ads. Prices are shown in the app before you buy.',
     a: (
       <p>
-        Not yet. Pro purchases aren’t available, and the app won’t charge you. If Pro launches, it will be sold through Google
-        Play and we’ll update the <Link href="/terms/">Terms</Link> first.
+        Yes. Pro is sold through Google Play as a monthly subscription or a one-time lifetime purchase. It unlocks the Pro
+        collections and advanced customisation, and removes ads. Prices are shown in the app before you buy. See the{' '}
+        <Link href="/terms/">Terms</Link> for details.
+      </p>
+    ),
+  },
+  {
+    q: 'How do I cancel, get a refund or restore Pro?',
+    text: 'Cancel a subscription in Google Play, Payments and subscriptions; Pro stays active until the end of the period you paid for. Refunds follow Google Play policies. To restore Pro on a new phone or after reinstalling, sign in to the same Google account and tap Restore purchases on the Pro screen.',
+    a: (
+      <p>
+        Cancel a subscription in Google Play › Payments &amp; subscriptions; Pro stays active until the end of the period you
+        paid for. Refunds follow Google Play’s refund policies. To restore Pro on a new phone or after reinstalling, sign in
+        to the same Google account and tap Restore purchases on the app’s Pro screen.
       </p>
     ),
   },
   {
     q: 'Do I need an account or an internet connection?',
-    text: 'No account is needed. The prompt library is built into the app, so browsing, customising and copying work offline. Ads need a connection.',
-    a: <p>No account is needed. The prompt library is built into the app, so browsing, customising and copying work offline. Ads need a connection.</p>,
+    text: 'No account is needed. The app keeps a copy of the prompt library on your phone, so browsing, customising and copying work offline. New prompts, ads and purchases need a connection.',
+    a: <p>No account is needed. The app keeps a copy of the prompt library on your phone, so browsing, customising and copying work offline. New prompts, ads and purchases need a connection.</p>,
   },
   {
     q: 'Why do I see ads, and how are they handled?',
-    text: 'Ads from Google AdMob keep the free version free. They appear in a few places and never next to the Copy button. Where the law requires it, the app asks for your consent first.',
+    text: 'Ads from Google AdMob keep the free version free. They appear in a few places and never next to the Copy button. Where the law requires it, the app asks for your consent first. Pro removes ads.',
     a: (
       <p>
         Ads from Google AdMob keep the free version free. They appear in a few places and never next to the Copy button.
-        Where the law requires it, the app asks for your consent first. See the <Link href="/privacy/">Privacy Policy</Link>.
+        Where the law requires it, the app asks for your consent first. Pro removes ads. See the{' '}
+        <Link href="/privacy/">Privacy Policy</Link>.
       </p>
     ),
   },
@@ -98,8 +111,12 @@ const FAQ: { q: string; a: ReactNode; text: string }[] = [
   },
   {
     q: 'Where can I download PromptSpark?',
-    text: 'PromptSpark is coming soon to Google Play for Android. This page will link to the store listing once it is live.',
-    a: <p>PromptSpark is coming soon to Google Play for Android. We’ll link to the store listing here once it’s live.</p>,
+    text: 'PromptSpark is available on Google Play for Android.',
+    a: (
+      <p>
+        PromptSpark is available on <a href={SITE.playStoreUrl}>Google Play</a> for Android.
+      </p>
+    ),
   },
 ];
 

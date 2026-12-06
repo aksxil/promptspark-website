@@ -39,7 +39,7 @@ for (const file of htmlFiles) {
   if (!/<title>[^<]{5,}<\/title>/.test(html)) problems.push(`${page}: missing <title>`);
   if (!is404) {
     if (!/<meta name="description" content="[^"]{50,}"/.test(html)) problems.push(`${page}: missing/short meta description`);
-    if (!/<link rel="canonical" href="https:\/\/promptspark\.pages\.dev\/[^"]*"/.test(html)) problems.push(`${page}: missing canonical`);
+    if (!/<link rel="canonical" href="https:\/\/promptspark-website\.pages\.dev\/[^"]*"/.test(html)) problems.push(`${page}: missing canonical`);
     if (!/<meta property="og:image"/.test(html)) problems.push(`${page}: missing og:image`);
   }
   const h1s = (html.match(/<h1[\s>]/g) || []).length;

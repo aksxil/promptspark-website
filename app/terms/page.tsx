@@ -123,10 +123,31 @@ export default function TermsPage() {
 
       <h2 id="pro">10. Pro and purchases</h2>
       <p>
-        <strong>PromptSpark Pro is not currently available for purchase.</strong> The app shows Pro content as previews and
-        doesn’t accept payments. If we introduce Pro, it will be sold through Google Play, subject to Google Play’s terms,
-        including its billing, cancellation and refund policies. We’ll update these Terms with the details before any purchase
-        is offered.
+        PromptSpark Pro is an optional upgrade sold through Google Play as a monthly subscription or a one-time lifetime
+        purchase. It unlocks the Pro collections (including packs added while your Pro access is active), advanced
+        customisation and an ad-free app. The price, currency and billing period are shown in the app before you buy and are
+        charged to your Google Play account. Purchases are subject to Google Play’s terms, including its billing, cancellation
+        and refund policies.
+      </p>
+      <ul>
+        <li>
+          <strong>Monthly subscription:</strong> renews automatically each month unless you cancel at least 24 hours before
+          the end of the current period. Cancel any time in Google Play › Payments &amp; subscriptions; Pro stays active until
+          the end of the period you have paid for.
+        </li>
+        <li>
+          <strong>Lifetime:</strong> a one-time purchase with no renewal, linked to the Google account used to buy it.
+        </li>
+        <li>
+          <strong>Restoring:</strong> use Restore purchases on the app’s Pro screen after reinstalling or on a new device.
+        </li>
+        <li>
+          <strong>Refunds:</strong> handled under Google Play’s refund policies. Your rights as a consumer are not affected.
+        </li>
+      </ul>
+      <p>
+        The contents of the Pro collections may change over time as prompts are added, improved or retired. Purchases are
+        managed for us by RevenueCat; see the <Link href="/privacy/">Privacy Policy</Link>.
       </p>
 
       <h2 id="ip">11. Ownership</h2>

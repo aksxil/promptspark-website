@@ -8,11 +8,11 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Explore Categories',
-  description: `Browse PromptSpark’s ${TOTALS.categories} prompt categories: photo editing, portraits, cinematic photography, social media, Reels, YouTube, coding, web development, business, productivity and writing.`,
+  description: `Browse PromptSpark’s ${TOTALS.categories} prompt categories: photo editing, portraits, cinematic photography, Indian festivals, social media, Reels, YouTube, business, productivity and writing.`,
   path: '/categories/',
 });
 
-const groups = ['Photo & visuals', 'Creators', 'Code & web', 'Work & writing'] as const;
+const groups = ['Photo & visuals', 'Creators', 'Work & writing'] as const;
 
 export default function CategoriesPage() {
   return (
@@ -22,8 +22,8 @@ export default function CategoriesPage() {
         title={<>{TOTALS.categories} categories. <span className="spark-text">{TOTALS.prompts} prompts.</span></>}
         intro={
           <p>
-            Every category has {CATEGORIES[0].total} prompts, most of them free. {TOTALS.free} prompts are free and{' '}
-            {TOTALS.pro} are part of Pro, which isn’t available to buy yet.
+            Most prompts in every category are free: {TOTALS.free} prompts are free and{' '}
+            {TOTALS.pro} are part of Pro, an optional upgrade sold through Google Play.
           </p>
         }
       />
